@@ -1,0 +1,20 @@
+# FSM Designer
+
+> Free, no-login web app for drawing and simulating finite state machines (DFA, NFA, ε-NFA). Runs entirely in the browser; diagrams are stored locally and share links carry the diagram in the URL fragment.
+
+## What it does
+
+- Draw states and transitions on an infinite canvas (mouse, keyboard or touch).
+- Simulate input strings step by step, run batch tests with expected results, and see a live transition table.
+- Validate automata: missing start state, unreachable states, incomplete DFA transitions, nondeterminism.
+- Export to PNG, SVG, LaTeX (TikZ, automata library) and JSON.
+
+## Use
+
+- App: https://fsm.lachkar.me/
+- Labels: comma-separated symbols; empty or `\epsilon` is an ε-move; `q_0` gives a subscript; `\alpha` a Greek letter.
+- Share links: `https://fsm.lachkar.me/#d=<token>`, where the token is the diagram JSON, deflated and base64url-encoded.
+
+## JSON format
+
+`{"version": 1, "name": string, "states": [{"id", "x", "y", "label", "accepting"}], "transitions": [{"id", "from", "to", "label", "bend"}], "startId": string | null}`

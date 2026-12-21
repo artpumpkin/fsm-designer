@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f4f9;
+  --bg-elev: #ffffff;
+  --bg-sunken: #efecf4;
+  --card: #ffffff;
+  --card-hover: #faf8fd;
+  --border: #e7e2ef;
+  --border-strong: #d3cce0;
+  --text: #1d1a2e;
+  --text-2: #4b4560;
+  --text-3: #6f6884;
+  --accent: #6c4fb3;
+  --accent-hover: #5c41a0;
+  --accent-soft: color-mix(in oklab, #6c4fb3 12%, transparent);
+  --accent-fg: #ffffff;
+  --good: #15803d;
+  --warn: #a75a06;
+  --bad: #c81e47;
+  --good-soft: color-mix(in oklab, #22c55e 15%, transparent);
+  --warn-soft: color-mix(in oklab, #f59e0b 17%, transparent);
+  --bad-soft: color-mix(in oklab, #f43f5e 13%, transparent);
+
+  /* Canvas */
+  --canvas: #fbfafd;
+  --grid: #d9d3e4;
+  --ink: #1d1a2e;
+  --state-fill: #ffffff;
+  --guide: #e0559b;
+
+  --shadow: 0 1px 2px rgb(40 20 90 / 0.04), 0 6px 20px -8px rgb(40 20 90 / 0.12);
+  --shadow-lg: 0 24px 60px -14px rgb(40 20 90 / 0.3);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #0f0d16;
+  --bg-elev: #17141f;
+  --bg-sunken: #0b0a10;
+  --card: #17141f;
+  --card-hover: #1e1a29;
+  --border: #29243a;
+  --border-strong: #3a3450;
+  --text: #f2f0f8;
+  --text-2: #bdb7cf;
+  --text-3: #958ead;
+  --accent: #a68ee0;
+  --accent-hover: #b9a5ea;
+  --accent-soft: color-mix(in oklab, #a68ee0 20%, transparent);
+  --accent-fg: #15111f;
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  --good-soft: color-mix(in oklab, #22c55e 18%, transparent);
+  --warn-soft: color-mix(in oklab, #f59e0b 18%, transparent);
+  --bad-soft: color-mix(in oklab, #f43f5e 18%, transparent);
+
+  --canvas: #121019;
+  --grid: #2e2940;
+  --ink: #e9e6f3;
+  --state-fill: #1a1724;
+  --guide: #f472b6;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 28px 70px -14px rgb(0 0 0 / 0.75);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunken: var(--bg-sunken);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-good-soft: var(--good-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    overflow: hidden;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 24%, transparent);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .glass {
+    background: color-mix(in oklab, var(--bg-elev) 82%, transparent);
+    backdrop-filter: saturate(1.6) blur(16px);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  }
+}
+
+/* Static SEO content: visible to crawlers and without JS, hidden once the app mounts. */
+.seo {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  line-height: 1.6;
+}
+.seo h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.seo h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.5rem;
+}
+.seo ul,
+.seo ol {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.seo ol {
+  list-style: decimal;
+}
+.seo a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+html.app-ready .seo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+}
+
+/* Canvas */
+.fsm-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fsm-canvas text {
+  pointer-events: none;
+}
+.fsm-edge-hit {
+  stroke: transparent;
+  stroke-width: 16;
+  fill: none;
+  pointer-events: stroke;
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.fsm-taken {
+  stroke-dasharray: 6 4;
+  animation: dash-flow 0.6s linear infinite;
+}
+@keyframes pulse-ring {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.fsm-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 0.9s ease-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

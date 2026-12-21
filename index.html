@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>FSM Designer – Free Finite State Machine &amp; Automata Editor</title>
+    <meta name="description" content="Draw and simulate finite state machines online. Free DFA, NFA and ε-NFA editor with step-by-step simulation and export to PNG, SVG and LaTeX." />
+    <link rel="canonical" href="https://fsm.lachkar.me/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0d16" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FSM Designer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FSM Designer" />
+    <meta property="og:title" content="FSM Designer – Free Finite State Machine &amp; Automata Editor" />
+    <meta property="og:description" content="Draw DFAs, NFAs and ε-NFAs, simulate them step by step and export to PNG, SVG or LaTeX. Free, no sign-up, works offline." />
+    <meta property="og:url" content="https://fsm.lachkar.me/" />
+    <meta property="og:image" content="https://fsm.lachkar.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A finite state machine drawn in FSM Designer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FSM Designer – Free Finite State Machine &amp; Automata Editor" />
+    <meta name="twitter:description" content="Draw DFAs, NFAs and ε-NFAs, simulate them step by step and export to PNG, SVG or LaTeX." />
+    <meta name="twitter:image" content="https://fsm.lachkar.me/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FSM Designer",
+        "url": "https://fsm.lachkar.me/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free online editor for drawing and simulating finite state machines: DFA, NFA and ε-NFA, with export to PNG, SVG, LaTeX (TikZ) and JSON.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": "Draw states and transitions, Simulate input step by step, NFA and epsilon-closure support, Batch testing, Transition table, Export to PNG, SVG, LaTeX and JSON, Share links, Works offline"
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("fsm:theme") || "system";
+          var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <article class="seo">
+      <h1>FSM Designer: draw and simulate finite state machines</h1>
+      <p>
+        FSM Designer is a free, fast editor for finite automata that runs entirely in your browser. Draw a deterministic (DFA) or nondeterministic (NFA, ε-NFA) finite state machine, test it on input
+        strings step by step, and export clean diagrams for your notes, slides or LaTeX papers. No account, no upload: your diagrams stay on your device.
+      </p>
+      <h2>Features</h2>
+      <ul>
+        <li>Draw states and transitions with the mouse, keyboard or touch, on an infinite canvas with zoom, grid and alignment guides.</li>
+        <li>Curved arcs, self-loops, accepting states and a start arrow, with subscripts (q_0) and Greek letters (\alpha).</li>
+        <li>Simulate any input: run, step, play and pause, with the active state set highlighted, ε-closure included.</li>
+        <li>Batch testing: check many strings at once and mark the expected result to use them as a test suite.</li>
+        <li>Live transition table and checks for missing start states, unreachable states, missing DFA transitions and nondeterminism.</li>
+        <li>Export to PNG (1×, 2×, 4×, transparent or white), SVG, LaTeX TikZ (automata library) and JSON.</li>
+        <li>Share a diagram as a link: it is compressed into the URL and never sent to a server.</li>
+        <li>Saves automatically, keeps several diagrams, works offline and installs as an app.</li>
+      </ul>
+      <h2>How to use it</h2>
+      <ol>
+        <li>Double-click empty space to add a state; double-click a state to make it accepting.</li>
+        <li>Shift-drag from one state to another (or to itself) to add a transition.</li>
+        <li>Select a state or transition and type to label it. Separate symbols with commas, for example <code>a,b</code>; leave a label empty for an ε-move.</li>
+        <li>Open the Simulate tab, type an input string and press Run or Step.</li>
+        <li>Export the diagram or copy a share link from the top bar.</li>
+      </ol>
+      <p>Inspired by Evan Wallace’s Finite State Machine Designer.</p>
+      <noscript><p><strong>FSM Designer needs JavaScript to run.</strong> Please enable JavaScript in your browser to draw and simulate state machines.</p></noscript>
+    </article>
+    <script type="module" src="/src/client/main.tsx"></script>
+  </body>
+</html>
